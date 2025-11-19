@@ -1,0 +1,663 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #0d1117;
+    --secondary: #161b22;
+    --tertiary: #21262d;
+    --border: #30363d;
+    --text-primary: #c9d1d9;
+    --text-secondary: #8b949e;
+    --accent: #58a6ff;
+    --accent-hover: #79c0ff;
+    --danger: #f85149;
+    --success: #3fb950;
+    --glass-bg: rgba(13, 17, 23, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+.glass-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+}
+
+.glass-button {
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.2), rgba(88, 166, 255, 0.1));
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    backdrop-filter: blur(10px);
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.glass-button:hover {
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.3), rgba(88, 166, 255, 0.2));
+    border-color: var(--accent);
+    color: var(--accent-hover);
+    box-shadow: 0 8px 32px 0 rgba(88, 166, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.glass-button:active {
+    transform: translateY(0);
+}
+
+.glass-button-primary {
+    background: linear-gradient(135deg, var(--accent), #4a9eff);
+    color: var(--primary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-button-primary:hover {
+    background: linear-gradient(135deg, var(--accent-hover), #5dafff);
+    box-shadow: 0 8px 32px 0 rgba(88, 166, 255, 0.4);
+    color: var(--primary);
+}
+
+.glass-button-danger {
+    background: linear-gradient(135deg, rgba(248, 81, 73, 0.2), rgba(248, 81, 73, 0.1));
+    border-color: rgba(248, 81, 73, 0.3);
+    color: var(--danger);
+}
+
+.glass-button-danger:hover {
+    background: linear-gradient(135deg, rgba(248, 81, 73, 0.3), rgba(248, 81, 73, 0.2));
+    border-color: var(--danger);
+    box-shadow: 0 8px 32px 0 rgba(248, 81, 73, 0.2);
+}
+
+.glass-input {
+    background: rgba(30, 30, 30, 0.5);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    width: 100%;
+}
+
+.glass-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.glass-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(30, 30, 30, 0.7);
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+}
+
+.navbar {
+    background: var(--glass-bg);
+    border-bottom: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo svg {
+    width: 28px;
+    height: 28px;
+    fill: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.user-menu {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #4a9eff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    min-width: 200px;
+    display: none;
+    z-index: 1001;
+}
+
+.dropdown-menu.active {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 12px 16px;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s;
+    border-bottom: 1px solid var(--border);
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background: rgba(88, 166, 255, 0.1);
+    color: var(--accent);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.main-content {
+    display: flex;
+    gap: 24px;
+    margin: 32px 0;
+}
+
+.sidebar {
+    width: 280px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    padding: 24px;
+    height: fit-content;
+    position: sticky;
+    top: 80px;
+}
+
+.sidebar-section {
+    margin-bottom: 24px;
+}
+
+.sidebar-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.sidebar-item {
+    padding: 8px 0;
+    margin: 8px 0;
+}
+
+.sidebar-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(88, 166, 255, 0.1);
+    color: var(--accent);
+}
+
+.content {
+    flex: 1;
+}
+
+.card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    padding: 24px;
+    margin-bottom: 24px;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card:hover {
+    border-color: rgba(88, 166, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(88, 166, 255, 0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Ensure title area can shrink and long names are truncated with ellipsis
+   so that action buttons stay aligned on the right. */
+.card-header > div {
+    flex: 1;
+    min-width: 0; /* allow flex child to shrink below its content width */
+}
+
+/* Reserve space on the right for action buttons so they don't get pushed too far out
+   Adjust the 220px value if you have more or wider buttons */
+.card-header > div:first-child {
+    /* nudged a bit to move buttons slightly to the right */
+    max-width: calc(100% - 200px);
+}
+
+.card-header h1,
+.card-header .card-title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.card-subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.file-input-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.file-input-wrapper input[type="file"] {
+    display: none;
+}
+
+.file-input-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    border: 2px dashed var(--accent);
+    border-radius: 8px;
+    background: rgba(88, 166, 255, 0.05);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.file-input-label:hover {
+    background: rgba(88, 166, 255, 0.1);
+    border-color: var(--accent-hover);
+    color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px 0 rgba(88, 166, 255, 0.1);
+}
+
+.file-input-label.dragover {
+    background: rgba(88, 166, 255, 0.15);
+    border-color: var(--accent-hover);
+    transform: scale(1.02);
+}
+
+.file-input-icon {
+    font-size: 20px;
+}
+
+.file-name-display {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(88, 166, 255, 0.1);
+    border: 1px solid rgba(88, 166, 255, 0.2);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+.visibility-toggle {
+    display: flex;
+    gap: 12px;
+    background: var(--tertiary);
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.visibility-option {
+    flex: 1;
+    display: none;
+}
+
+.visibility-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    background: transparent;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    user-select: none;
+}
+
+.visibility-label:hover {
+    color: var(--text-primary);
+    background: rgba(88, 166, 255, 0.05);
+}
+
+.visibility-option:checked + .visibility-label {
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.2), rgba(88, 166, 255, 0.1));
+    color: var(--accent);
+    border: 1px solid rgba(88, 166, 255, 0.4);
+    box-shadow: 0 4px 12px rgba(88, 166, 255, 0.15);
+    font-weight: 600;
+}
+
+.repo-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+.repo-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent) !important;
+    box-shadow: 0 16px 48px rgba(88, 166, 255, 0.2) !important;
+}
+
+@media (max-width: 768px) {
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .main-content {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        position: static;
+        padding: 12px;
+    }
+    .navbar-content {
+        padding: 0 4px;
+    }
+    .container {
+        padding: 0 4px;
+    }
+    .card {
+        padding: 12px;
+        margin-bottom: 16px;
+    }
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+    }
+    .card-header > div:first-child {
+        max-width: 100%;
+    }
+    .card-title, .card-header h1 {
+        font-size: 16px;
+    }
+    .card-subtitle {
+        font-size: 12px;
+    }
+    .glass-button, .glass-button-primary, .glass-button-danger {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 15px;
+        padding: 12px 0;
+        margin-bottom: 8px;
+    }
+    .card-header > div:last-child {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .glass-container, .modal-content {
+        padding: 12px !important;
+        border-radius: 10px;
+        min-width: 0;
+        width: 100%;
+        max-width: 100vw;
+        box-sizing: border-box;
+    }
+    .modal-content h2 {
+        font-size: 20px;
+    }
+    .glass-input {
+        font-size: 15px;
+        padding: 10px 12px;
+    }
+    .file-input-label {
+        font-size: 12px;
+        padding: 10px;
+    }
+    .sidebar-section {
+        margin-bottom: 16px;
+    }
+    .sidebar-title {
+        font-size: 11px;
+    }
+    .navbar {
+        padding: 8px 0;
+    }
+    .logo {
+        font-size: 18px;
+    }
+    .avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+    .dropdown-menu {
+        min-width: 140px;
+    }
+    .file-name-display {
+        font-size: 10px;
+        padding: 4px 6px;
+    }
+    .modal {
+        align-items: flex-end;
+        padding: 0;
+    }
+    .modal-content {
+        border-radius: 16px 16px 0 0 !important;
+        margin: 0 !important;
+        min-width: 0;
+        width: 100vw;
+        max-width: 100vw;
+        box-sizing: border-box;
+    }
+    .success-message, .error-message {
+        right: 8px !important;
+        left: 8px !important;
+        top: 8px !important;
+        font-size: 14px;
+        padding: 10px !important;
+    }
+    .file-tree-item {
+        font-size: 13px;
+        padding: 8px;
+    }
+    .dropdown-item {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+    .repo-card {
+        padding: 10px !important;
+    }
+}
+
+/* iPhone 14 Pro Max and below (430px and less) */
+@media (max-width: 430px) {
+    /* index.php header nav tweaks */
+    .nav-links {
+        gap: 12px;
+    }
+    .nav-links a {
+        font-size: 13px;
+        padding-left: 4px;
+    }
+    /* Move nav links left */
+    .navbar-content {
+        justify-content: flex-start;
+    }
+    /* index.php: shift profile button to the right */
+    .navbar-content > div:last-child {
+        margin-left: auto;
+    }
+    /* Dashboard: shrink nav links and github clone text */
+    .nav-links a,
+    .logo {
+        font-size: 13px !important;
+    }
+    /* Dashboard: remove 'создать репозиторий' link */
+    .nav-links li:nth-child(3) {
+        display: none !important;
+    }
+    /* Dashboard: shrink 'github clone', 'на главную', 'мои репозитории' */
+    .logo {
+        font-size: 15px !important;
+    }
+    /* Dashboard navbar: shift avatar/user-menu to the right */
+    .user-menu {
+        margin-left: auto !important;
+    }
+    /* Profile: shrink profile page buttons */
+    .glass-button {
+        font-size: 13px !important;
+        padding: 8px 0 !important;
+    }
+    /* Profile: shrink avatar */
+    .card > div > div[style*="width: 120px"] {
+        width: 80px !important;
+        height: 80px !important;
+        font-size: 32px !important;
+    }
+}
+

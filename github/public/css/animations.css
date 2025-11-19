@@ -1,0 +1,360 @@
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(88, 166, 255, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(88, 166, 255, 0.8);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+    }
+    to {
+        max-height: 500px;
+        opacity: 1;
+        overflow: visible;
+    }
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+    to {
+        opacity: 1;
+        backdrop-filter: blur(5px);
+    }
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-slide-down {
+    animation: slideInDown 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+    animation: slideInUp 0.5s ease-out forwards;
+}
+
+.animate-modal-backdrop {
+    animation: modalFadeIn 0.3s ease-out forwards;
+}
+
+.animate-modal-content {
+    animation: modalSlideUp 0.3s ease-out forwards;
+}
+
+.modal-backdrop {
+    opacity: 0;
+}
+
+.animate-slide-left {
+    animation: slideInLeft 0.5s ease-out forwards;
+}
+
+.animate-slide-right {
+    animation: slideInRight 0.5s ease-out forwards;
+}
+
+.animate-fade {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-scale {
+    animation: scaleIn 0.5s ease-out forwards;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+.animate-rotate {
+    animation: rotate 1s linear infinite;
+}
+
+.animate-expand {
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.1s;
+}
+
+.delay-2 {
+    animation-delay: 0.2s;
+}
+
+.delay-3 {
+    animation-delay: 0.3s;
+}
+
+.delay-4 {
+    animation-delay: 0.4s;
+}
+
+.delay-5 {
+    animation-delay: 0.5s;
+}
+
+.navbar {
+    animation: slideInDown 0.6s ease-out;
+}
+
+.card {
+    animation: slideInUp 0.5s ease-out;
+}
+
+.sidebar {
+    animation: slideInLeft 0.5s ease-out;
+}
+
+.content {
+    animation: slideInRight 0.5s ease-out;
+}
+
+
+/* Удаляем анимацию scaleIn для .modal (фон) — только opacity! */
+
+/* Modern modal fade/slide transitions (used by JS show/hide) */
+.modal {
+    display: none; /* hidden by default; JS toggles display */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.6);
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+/* Only modal-content moves, backdrop stays static */
+.modal .modal-content {
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+}
+.modal.show .modal-content {
+    opacity: 1;
+}
+
+.button-hover-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.button-hover-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: left 0.3s ease-out;
+}
+
+.button-hover-effect:hover::before {
+    left: 100%;
+}
+
+.form-group {
+    animation: slideInUp 0.5s ease-out;
+}
+
+.form-group:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.form-group:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.form-group:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.form-group:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.repo-item {
+    animation: slideInUp 0.5s ease-out;
+}
+
+.repo-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.repo-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.repo-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.repo-item:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.repo-item:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.file-tree-item {
+    animation: slideInLeft 0.3s ease-out;
+}
+
+.code-block {
+    animation: slideInUp 0.5s ease-out;
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.success-message {
+    animation: slideInDown 0.4s ease-out;
+}
+
+.error-message {
+    animation: slideInDown 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

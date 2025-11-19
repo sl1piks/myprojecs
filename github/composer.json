@@ -1,0 +1,16 @@
+{
+    "name": "github-clone",
+    "description": "Modern GitHub clone with glass morphism design and animations",
+    "version": "1.0.0",
+    "type": "project",
+    "license": "MIT",
+    "php": ">=7.4",
+    "features": {
+        "authentication": "Secure user registration and login with bcrypt",
+        "repositories": "Create, read, update, delete repositories",
+        "files": "Upload and manage files in repositories",
+        "code-viewer": "View code with syntax highlighting",
+        "design": "Glass morphism with smooth animations",
+        "responsive": "Mobile-friendly responsive design"
+    }
+}
